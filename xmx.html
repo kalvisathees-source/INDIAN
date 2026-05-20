@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Bank Management System</title>
+    <!-- Google Fonts for Professional Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0c2340; /* Navy Blue */
+            --secondary-color: #1d70b8; /* Professional Blue */
+            --accent-color: #00a86b; /* Success Green */
+            --danger-color: #d9381e;
+            --text-color: #333;
+            --bg-color: #f4f6f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- LOGIN PAGE STYLES --- */
+        .login-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .bank-logo {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .bank-logo img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 12px;
+            top: 40px;
+            color: #888;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .fingerprint-btn {
+            background: #e1e7ed;
+            border: 2px dashed var(--secondary-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fingerprint-btn i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        .fingerprint-btn.scanned {
+            background: #e6f7ed;
+            border-color: var(--accent-color);
+        }
+
+        .fingerprint-btn.scanned i {
+            color: var(--accent-color);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--secondary-color);
+        }
+
+        /* --- DASHBOARD STYLES --- */
+        .dashboard-container {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        header h1 img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            background: white;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .manager-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .main-content {
+            padding: 30px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .menu-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .menu-card p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Dynamic Working Area */
+        .action-modal {
+            display: none;
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-modal h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-control label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-control input, .form-control select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-control input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        /* Document Upload Section Style */
+        .doc-section {
+            grid-column: 1 / -1;
+            background: #f9fbfd;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #d2e3f3;
+            margin-top: 10px;
+        }
+
+        .doc-section h4 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 15px;
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 8px;
+        }
+
+        /* Auto Fetch Live User Details View */
+        .customer-preview-card {
+            background: #f0f7ff;
+            border: 1px dashed var(--secondary-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none; /* Initially Hidden */
+            animation: fadeIn 0.3s ease;
+        }
+
+        .customer-preview-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-row-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .info-row-grid span strong {
+            color: #111;
+        }
+
+        .btn-submit {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-close {
+            background: #ddd;
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. LOGIN PAGE ==================== -->
+    <div class="login-container" id="loginPage">
+        <div class="bank-logo">
+            <!-- IOB Official Logo Image Added -->
+            <img src="https://www.iob.in/images/iob-logo.gif" alt="IOB Logo" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8XbE6Xm52S_mBscOnyX0Q6XjX6uP1y5Wf9Q&s'">
+        </div>
+        <h2>Manager Secure Login</h2>
+        
+        <div class="input-group">
+            <label>Manager ID</label>
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="username" placeholder="Enter ID">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+
+        <label style="display:block; text-align:left; font-size:14px; font-weight:600; margin-bottom:6px; color:#555;">Biometric Verification</label>
+        <div class="fingerprint-btn" id="fingerprintBtn" onclick="simulateFingerprint()">
+            <i class="fa-solid fa-fingerprint"></i>
+            <span id="fingerprintStatus">Click to Scan Fingerprint</span>
+        </div>
+
+        <button class="btn-login" onclick="handleLogin()">Authorize & Login</button>
+    </div>
+
+
+    <!-- ==================== 2. BANK MANAGER DASHBOARD ==================== -->
+    <div class="dashboard-container" id="dashboardPage">
+        <header>
+            <h1>
+                <!-- IOB Logo Added in Header -->
+                <img src="https://www.iob.in/images/iob-logo.gif" alt="IOB Logo" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8XbE6Xm52S_mBscOnyX0Q6XjX6uP1y5Wf9Q&s'">
+                INDIAN OVERSEAS BANK
+            </h1>
+            <div class="manager-profile">
+                <span><i class="fa-solid fa-user-tie"></i> Welcome, <strong>Sathees Kumar</strong> (Manager)</span>
+                <button class="btn-logout" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-box">
+                <h2>Branch Management Terminal</h2>
+                <p>அனைத்து மேலாளர் செயல்பாடுகளையும் ஒரே இடத்தில் கட்டுப்படுத்தலாம்.</p>
+            </div>
+
+            <!-- Operations Grid Menu Buttons -->
+            <div class="menu-grid">
+                
+                <div class="menu-card" onclick="openOperation('New Account Creation', 'accountForm', false)">
+                    <i class="fa-solid fa-user-plus" style="color: #1d70b8;"></i>
+                    <h3>New Account</h3>
+                    <p>புதிய கணக்கு துவங்குதல்</p>
+                </div>
+
+                <div class="menu-card" onclick="openOperation('Amount Transaction', 'transactionForm', true)">
+                    <i class="fa-solid fa-money-bill-transfer" style="color: #00a86b;"></i>
+                    <h3>Transactions</h3>
+                    <p>வித் டிரா & டெபாசிட்</p>
+                </div>
+
+                <div class="menu-card" onclick="openOperation('Reset Forgot Password', 'passwordForm', true)">
+                    <i class="fa-solid fa-key" style="color: #f39c12;"></i>
+                    <h3>Forgot Password</h3>
+                    <p>பாஸ்வேர்ட் ரீசெட் செய்தல்</p>
+                </div>
+
+                <div class="menu-card" onclick="openOperation('Apply New ATM Card', 'atmForm', true)">
+                    <i class="fa-solid fa-credit-card" style="color: #9b59b6;"></i>
+                    <h3>Apply ATM</h3>
+                    <p>புதிய ஏடிஎம் கார்டு அப்ளை</p>
+                </div>
+
+                <div class="menu-card" onclick="openOperation('Gold Loan Management', 'loanForm', false)">
+                    <i class="fa-solid fa-coins" style="color: #f1c40f;"></i>
+                    <h3>Gold Loan</h3>
+                    <p>நகைக்கடன் மேலாண்மை</p>
+                </div>
+
+                <!-- NEW EXTRA BUTTON 1: Cheque Book Clearance -->
+                <div class="menu-card" onclick="openOperation('Cheque Book Clearance', 'chequeForm', false)">
+                    <i class="fa-solid fa-money-check-dollar" style="color: #e67e22;"></i>
+                    <h3>Cheque Clearance</h3>
+                    <p>காசோலை அனுமதி</p>
+                </div>
+
+                <!-- NEW EXTRA BUTTON 2: Locker Registration -->
+                <div class="menu-card" onclick="openOperation('Locker Vault Management', 'lockerForm', false)">
+                    <i class="fa-solid fa-vault" style="color: #1abc9c;"></i>
+                    <h3>Locker Allotment</h3>
+                    <p>பாதுகாப்பு பெட்டகம்</p>
+                </div>
+
+                <!-- NEW EXTRA BUTTON 3: Staff Request Approvals -->
+                <div class="menu-card" onclick="openOperation('Staff Request & Tasks Approval', 'staffForm', false)">
+                    <i class="fa-solid fa-clipboard-check" style="color: #e74c3c;"></i>
+                    <h3>Staff Approvals</h3>
+                    <p>ஊழியர் கோரிக்கைகள்</p>
+                </div>
+
+                <div class="menu-card" onclick="alert('அனைத்து கணக்கு பதிவுகளும் பாதுகாப்பாக உள்ளன! All Logs clear.')">
+                    <i class="fa-solid fa-users-viewfinder" style="color: #34495e;"></i>
+                    <h3>View All Logs</h3>
+                    <p>முழு விபரங்களை கண்காணித்தல்</p>
+                </div>
+
+            </div>
+
+            <!-- DYNAMIC INTERACTIVE FORM WORKING AREA -->
+            <div class="action-modal" id="actionModal">
+                <h2 id="modalTitle">Operation Title</h2>
+
+                <!-- LIVE USER PREVIEW (Shows when typing Account Number) -->
+                <div class="customer-preview-card" id="customerPreviewCard">
+                    <h4><i class="fa-solid fa-circle-user"></i> வாடிக்கையாளர் விபரம் (Verified Details):</h4>
+                    <div class="info-row-grid">
+                        <span><strong>பெயர் (Name):</strong> <span id="fetchedName">-</span></span>
+                        <span><strong>கைபேசி (Mobile):</strong> <span id="fetchedMobile">-</span></span>
+                        <span><strong>இருப்பு தொகை (Balance):</strong> <span id="fetchedBalance">-</span></span>
+                    </div>
+                </div>
+                
+                <!-- 1. New Account Form (Enhanced with Document Checklist) -->
+                <div id="accountForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control"><label>Full Name (பெயர்)</label><input type="text" id="newCustName" placeholder="Enter Full Name"></div>
+                        <div class="form-control"><label>Mobile Number (கைபேசி எண்)</label><input type="number" placeholder="Enter 10 digit number"></div>
+                        <div class="form-control"><label>Email ID</label><input type="email" placeholder="name@email.com"></div>
+                        <div class="form-control"><label>Date of Birth</label><input type="date"></div>
+                        <div class="form-control">
+                            <label>Gender</label>
+                            <select><option>Male</option><option>Female</option><option>Other</option></select>
+                        </div>
+                        <div class="form-control">
+                            <label>Account Type</label>
+                            <select><option>Savings Account</option><option>Current Account</option><option>FD Account</option></select>
+                        </div>
+                        <div class="form-control"><label>Initial Deposit (₹)</label><input type="number" placeholder="Minimum ₹1000"></div>
+                        <div class="form-control"><label>Occupation (தொழில்)</label><input type="text" placeholder="Job/Business"></div>
+
+                        <!-- KYV Documents Upload Inputs Checklist Section -->
+                        <div class="doc-section">
+                            <h4><i class="fa-solid fa-file-shield"></i> தேவையான ஆவணங்கள் (KYC Documents Checklist)</h4>
+                            <div class="form-grid">
+                                <div class="form-control"><label>Aadhaar Card (நகல்)</label><input type="file" accept="image/*,application/pdf"></div>
+                                <div class="form-control"><label>PAN Card (நகல்)</label><input type="file" accept="image/*,application/pdf"></div>
+                                <div class="form-control"><label>Address Proof (Voter ID/Driving License)</label><input type="file" accept="image/*,application/pdf"></div>
+                                <div class="form-control"><label>Passport Size Photo</label><input type="file" accept="image/*"></div>
+                                <div class="form-control"><label>Customer Signature (கையெழுத்து)</label><input type="file" accept="image/*"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Transaction Form -->
+                <div id="transactionForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control">
+                            <label>Account Number (கணக்கு எண்)</label>
+                            <input type="number" id="txAccNum" placeholder="Type account number (e.g. 1122)" oninput="fetchCustomerDetails(this.value)">
+                        </div>
+                        <div class="form-control">
+                            <label>Transaction Type</label>
+                            <select><option>Deposit (டெபாசிட்)</option><option>Withdraw (வித் டிரா)</option></select>
+                        </div>
+                        <div class="form-control"><label>Amount (₹)</label><input type="number" placeholder="Enter Amount"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Forgot Password Form -->
+                <div id="passwordForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control">
+                            <label>Customer Account Number</label>
+                            <input type="number" id="pwdAccNum" placeholder="Type account number (e.g. 1122)" oninput="fetchCustomerDetails(this.value)">
+                        </div>
+                        <div class="form-control"><label>Temporary Generated Password</label><input type="text" value="SYS-RESET@2026" readonly style="background: #eee; font-weight: bold; color: var(--danger-color);"></div>
+                    </div>
+                </div>
+
+                <!-- 4. ATM Form -->
+                <div id="atmForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control">
+                            <label>Account Number</label>
+                            <input type="number" id="atmAccNum" placeholder="Type account number (e.g. 1122)" oninput="fetchCustomerDetails(this.value)">
+                        </div>
+                        <div class="form-control">
+                            <label>Card Variant</label>
+                            <select><option>Rupay Platinum (Domestic)</option><option>Visa Signature (International)</option><option>Mastercard World</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Gold Loan Form -->
+                <div id="loanForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control"><label>Customer Account/Name</label><input type="text" placeholder="Enter detail"></div>
+                        <div class="form-control"><label>Gold Weight (தங்க எடை - Grams)</label><input type="number" placeholder="Net Weight"></div>
+                        <div class="form-control"><label>Gold Purity (காரட்)</label><select><option>22 Karat</option><option>24 Karat</option></select></div>
+                        <div class="form-control"><label>Sanctioned Amount (₹)</label><input type="number" placeholder="Max Approved Loan"></div>
+                    </div>
+                </div>
+
+                <!-- NEW FORM 1: Cheque Form -->
+                <div id="chequeForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control"><label>Cheque Number (6 Digits)</label><input type="number" placeholder="e.g. 405912"></div>
+                        <div class="form-control"><label>Account Number</label><input type="number" placeholder="Enter Account Number"></div>
+                        <div class="form-control"><label>Amount on Cheque (₹)</label><input type="number" placeholder="Enter Amount"></div>
+                        <div class="form-control"><label>Inward Clearing Clerk ID</label><input type="text" placeholder="Clerk ID"></div>
+                    </div>
+                </div>
+
+                <!-- NEW FORM 2: Locker Form -->
+                <div id="lockerForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control"><label>Customer Account Number</label><input type="number" placeholder="Enter Account Number"></div>
+                        <div class="form-control"><label>Locker Size Required</label><select><option>Small (Standard)</option><option>Medium</option><option>Large Vault</option></select></div>
+                        <div class="form-control"><label>Nominee Name</label><input type="text" placeholder="Enter Nominee Name"></div>
+                    </div>
+                </div>
+
+                <!-- NEW FORM 3: Staff Form -->
+                <div id="staffForm" class="form-section" style="display:none;">
+                    <div class="form-grid">
+                        <div class="form-control"><label>Employee ID</label><input type="text" placeholder="IOB-STAFF-ID"></div>
+                        <div class="form-control"><label>Pending Action</label><select><option>System Access Override Request</option><option>Cash Counter Limit Extension</option><option>Leave Approval Request</option></select></div>
+                    </div>
+                </div>
+
+                <!-- Action Confirmation Area Buttons -->
+                <div style="margin-top: 20px;">
+                    <button class="btn-submit" onclick="submitOperation()">சரிபார்த்து உறுதிசெய் (Confirm Action)</button>
+                    <button class="btn-close" onclick="closeModal()">மூடுக (Close)</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== 3. JAVASCRIPT LOGIC ==================== -->
+    <script>
+        let isFingerprintScanned = false;
+
+        // Dummy Bank Database Array for Auto-fetching Simulation
+        const bankDatabase = {
+            "1122": { name: "Ramesh Kumar", mobile: "9876543210", balance: "₹45,250.00" },
+            "3344": { name: "Anitha Raj", mobile: "9123456780", balance: "₹1,12,000.00" },
+            "5566": { name: "Suresh Mani", mobile: "8877665544", balance: "₹7,800.00" }
+        };
+
+        // Simulate Fingerprint Scan
+        function simulateFingerprint() {
+            const fpBtn = document.getElementById('fingerprintBtn');
+            const fpStatus = document.getElementById('fingerprintStatus');
+            fpStatus.innerText = "Scanning Fingerprint... சரிபார்க்கப்படுகிறது...";
+            
+            setTimeout(() => {
+                isFingerprintScanned = true;
+                fpBtn.classList.add('scanned');
+                fpStatus.innerText = "Fingerprint Verified ✓ (மேலாளர் கைரேகை உறுதியானது)";
+            }, 1200);
+        }
+
+        // Login Validation
+        function handleLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            if (user === "" || pass === "") {
+                alert("Login ID மற்றும் Password-ஐ உள்ளிடவும்!");
+                return;
+            }
+            if (!isFingerprintScanned) {
+                alert("பாதுகாப்பு அச்சுறுத்தல்! மேலாளரின் Fingerprint சரிபார்ப்பு கட்டாயம்.");
+                return;
+            }
+
+            if(user === "2019415120" && pass === "5120@2009") {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboardPage').style.display = 'flex';
+                document.body.style.alignItems = 'flex-start';
+            } else {
+                alert("தவறான தரவு! லாகின் செய்ய இயலவில்லை.");
+            }
+        }
+
+        // Auto Fetch Customer Details when Manager Types Account Number
+        function fetchCustomerDetails(accNo) {
+            const previewCard = document.getElementById('customerPreviewCard');
+            const nameField = document.getElementById('fetchedName');
+            const mobileField = document.getElementById('fetchedMobile');
+            const balanceField = document.getElementById('fetchedBalance');
+
+            if (bankDatabase[accNo]) {
+                // If Account Number matches dummy database, show data card
+                nameField.innerText = bankDatabase[accNo].name;
+                mobileField.innerText = bankDatabase[accNo].mobile;
+                balanceField.innerText = bankDatabase[accNo].balance;
+                previewCard.style.display = 'block';
+            } else {
+                // Hide if typing or invalid account number
+                previewCard.style.display = 'none';
+            }
+        }
+
+        // Open Work Panel Form
+        function openOperation(title, formId, requiresFetch) {
+            // Hide all sections & reset info preview
+            const sections = document.querySelectorAll('.form-section');
+            sections.forEach(sec => sec.style.display = 'none');
+            document.getElementById('customerPreviewCard').style.display = 'none';
+            
+            // Reset input inputs in forms
+            document.getElementById('txAccNum').value = "";
+            document.getElementById('pwdAccNum').value = "";
+            document.getElementById('atmAccNum').value = "";
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('actionModal').style.display = 'block';
+            document.getElementById(formId).style.display = 'block';
+            
+            document.getElementById('actionModal').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close form panel
+        function closeModal() {
+            document.getElementById('actionModal').style.display = 'none';
+        }
+
+        // Action Executed Trigger after Manager Confirmation
+        function submitOperation() {
+            const currentFormTitle = document.getElementById('modalTitle').innerText;
+            
+            // Logic for Custom 15 Digit Account Number on "New Account Creation"
+            if (currentFormTitle === 'New Account Creation') {
+                let nameInput = document.getElementById('newCustName').value.trim();
+                if(nameInput === "") {
+                    nameInput = "New Customer";
+                }
+                
+                // Generating 15 digits (First 10 same: 3021010000, last 5 random)
+                const fixedPart = "3021010000";
+                const randomPart = Math.floor(10000 + Math.random() * 90000).toString();
+                const generatedAccountNumber = fixedPart + randomPart;
+
+                alert("வாடிக்கையாளர் பெயர்: " + nameInput + "\nபுதிதாக உருவாக்கப்பட்ட கணக்கு எண் (15 Digit Account Number): " + generatedAccountNumber + "\n\nவிபரங்கள் சிஸ்டத்தில் வெற்றிகரமாக சேமிக்கப்பட்டது!");
+                document.getElementById('newCustName').value = ""; // clear name field
+            } else {
+                // For other normal menus
+                alert("மேலாளர் விபரங்களை சரிபார்த்து உறுதிசெய்தார்! பரிவர்த்தனை சிஸ்டத்தில் வெற்றிகரமாக பதிவேற்றப்பட்டது (Operation Confirmed & Saved).");
+            }
+            
+            closeModal();
+        }
+
+        // Logout
+        function handleLogout() {
+            isFingerprintScanned = false;
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+            document.getElementById('fingerprintBtn').classList.remove('scanned');
+            document.getElementById('fingerprintStatus').innerText = "Click to Scan Fingerprint";
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            document.body.style.alignItems = 'center';
+            closeModal();
+        }
+    </script>
+</body>
+</html>
